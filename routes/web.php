@@ -24,4 +24,24 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::middleware(['auth', 'role:admin'])->group(function () {
+
+    Route::get('/admin', function () {
+        return '<h1>ADMIN</h1>';
+    });
+
+});
+
+Route::get('/redirect', function () {
+
+    $user = auth()->user();
+
+    if ($user && $user->hasRole('admin')) {
+        return redirect('/admin');
+    }
+
+    return redirect('/dashboard');
+
+})->middleware('auth');
+
 require __DIR__.'/auth.php';
